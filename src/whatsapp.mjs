@@ -53,7 +53,7 @@ export class WhatsAppBot extends EventEmitter {
     this.deneme = 0
     this.durduruldu = false
     this.nesil = 0
-    this.logger = pino({ level: 'silent' })
+    this.logger = pino({ level: process.env.TAKSI_LOG || 'silent' })
   }
 
   #setState(patch) {

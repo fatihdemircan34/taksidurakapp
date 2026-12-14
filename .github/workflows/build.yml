@@ -25,15 +25,22 @@ jobs:
       - name: Kurulum dosyasını derle
         run: npx electron-builder --win --x64 --publish never
 
-      - name: Kurulum dosyasını yükle
+      - name: Windows 7 kurulum dosyasını derle (32 + 64 bit)
+        run: npm run dist:win7
+
+      - name: Kurulum dosyalarını yükle
         uses: actions/upload-artifact@v4
         with:
           name: TaksiKarekod-Setup
-          path: dist/*.exe
+          path: |
+            dist/*.exe
+            dist-win7/*.exe
           if-no-files-found: error
 
       - name: Sürüm yayınla (v* etiketi)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/*.exe
+          files: |
+            dist/*.exe
+            dist-win7/*.exe

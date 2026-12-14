@@ -31,6 +31,13 @@ ve açılır. Ardından:
 > Kurulum dosyası dijital olarak imzalı değildir. Windows SmartScreen uyarı gösterebilir;
 > "Akıllı Uygulama Denetimi" (Smart App Control) açık olan bilgisayarlarda imzasız uygulama engellenir.
 
+## Windows 7 sürümü
+
+Windows 7 / 8 / 8.1 için ayrı kurulum dosyası vardır: `Taksi-Karekod-Setup-<sürüm>-Windows7.exe`.
+Tek dosya hem 32 bit hem 64 bit bilgisayarda çalışır. Bu sürüm, Windows 7'yi destekleyen son
+Electron (22) ile paketlenir; Windows 7'nin Service Pack 1 ve güncellemeleri kurulu olmalıdır.
+Windows 10 ve 11'de normal kurulum dosyasını kullanın.
+
 ## Geliştirme
 
 ```bash
@@ -38,6 +45,7 @@ npm install
 npm start          # uygulamayı geliştirme modunda açar
 npm run dist       # Windows'ta: dist/ altına kurulum dosyası üretir
 npm run dist:wsl   # Linux/WSL'de wine olmadan kurulum dosyası üretir
+npm run dist:win7  # Windows 7 sürümü (32 + 64 bit), dist-win7/ altına
 ```
 
 Veriler (ayarlar, çağrılar, WhatsApp oturumu) `%APPDATA%\Taksi Karekod` klasöründe tutulur.

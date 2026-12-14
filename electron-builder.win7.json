@@ -1,0 +1,25 @@
+{
+  "appId": "com.taksikarekod.app",
+  "productName": "Taksi Karekod",
+  "electronVersion": "22.3.27",
+  "npmRebuild": false,
+  "directories": {
+    "app": "win7/app",
+    "output": "dist-win7",
+    "buildResources": "build"
+  },
+  "files": ["**/*"],
+  "asarUnpack": ["wasm/**"],
+  "win": {
+    "target": [{ "target": "nsis", "arch": ["ia32", "x64"] }]
+  },
+  "nsis": {
+    "oneClick": true,
+    "perMachine": false,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Taksi Karekod",
+    "runAfterFinish": true,
+    "artifactName": "Taksi-Karekod-Setup-${version}-Windows7.${ext}"
+  }
+}

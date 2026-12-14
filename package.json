@@ -1,7 +1,7 @@
 {
   "name": "taksi-karekod",
   "productName": "Taksi Karekod",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Taksi durağı için WhatsApp karekod ve karşılama botu",
   "main": "src/main.mjs",
   "author": "Taksi Karekod",
@@ -12,7 +12,9 @@
     "dist": "electron-builder --win --x64",
     "dist:dir": "electron-builder --win --x64 --dir",
     "dist:wsl": "PATH=\"$PWD/scripts/wsl-wine:$PATH\" electron-builder --win --x64",
-    "icon": "node scripts/make-icon.mjs"
+    "icon": "node scripts/make-icon.mjs",
+    "dist:win7": "node scripts/build-win7.mjs && electron-builder --config electron-builder.win7.json --win --publish never",
+    "dist:win7:wsl": "node scripts/build-win7.mjs && PATH=\"$PWD/scripts/wsl-wine:$PATH\" electron-builder --config electron-builder.win7.json --win --publish never"
   },
   "dependencies": {
     "baileys": "7.2.1",
@@ -21,7 +23,9 @@
   },
   "devDependencies": {
     "electron": "^45.7.0",
-    "electron-builder": "^26.18.0"
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "undici": "^5.29.0"
   },
   "build": {
     "appId": "com.taksikarekod.app",
