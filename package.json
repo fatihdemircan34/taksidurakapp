@@ -1,0 +1,50 @@
+{
+  "name": "taksi-karekod",
+  "productName": "Taksi Karekod",
+  "version": "1.0.0",
+  "description": "Taksi durağı için WhatsApp karekod ve karşılama botu",
+  "main": "src/main.mjs",
+  "author": "Taksi Karekod",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64",
+    "dist:dir": "electron-builder --win --x64 --dir",
+    "dist:wsl": "PATH=\"$PWD/scripts/wsl-wine:$PATH\" electron-builder --win --x64",
+    "icon": "node scripts/make-icon.mjs"
+  },
+  "dependencies": {
+    "baileys": "7.2.1",
+    "pino": "^9.6.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.taksikarekod.app",
+    "productName": "Taksi Karekod",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Taksi Karekod",
+      "runAfterFinish": true
+    }
+  }
+}

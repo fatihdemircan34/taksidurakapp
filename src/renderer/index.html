@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'">
+  <title>Taksi Karekod</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="yan">
+    <div class="marka">
+      <div class="marka-logo" aria-hidden="true"></div>
+      <div>
+        <div class="marka-ad">Taksi Karekod</div>
+        <div class="marka-alt" id="markaDurak"></div>
+      </div>
+    </div>
+
+    <nav class="menu" id="menu">
+      <button data-sekme="cagrilar" class="aktif">Çağrılar <span class="rozet" id="rozet" hidden>0</span></button>
+      <button data-sekme="baglanti">WhatsApp bağlantısı</button>
+      <button data-sekme="karekod">Karekod</button>
+      <button data-sekme="mesajlar">Karşılama mesajları</button>
+      <button data-sekme="ayarlar">Alarm ve ayarlar</button>
+    </nav>
+
+    <div class="durum-kutu" id="durumKutu">
+      <span class="nokta" id="durumNokta"></span>
+      <div>
+        <div class="durum-baslik" id="durumBaslik">Başlatılıyor…</div>
+        <div class="durum-alt" id="durumAlt"></div>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="alarm-bant" id="alarmBant" hidden>
+      <div>
+        <strong>Yeni taksi çağrısı!</strong>
+        <span id="alarmMetin"></span>
+      </div>
+      <button id="alarmSustur" class="btn koyu">Alarmı sustur</button>
+    </div>
+
+    <!-- ÇAĞRILAR -->
+    <section id="sekme-cagrilar" class="sekme aktif">
+      <header class="bas">
+        <div>
+          <h1>Çağrılar</h1>
+          <p>Müşteri konum gönderdiğinde çağrı burada görünür ve alarm çalar.</p>
+        </div>
+        <button class="btn" id="cagriTemizle">Geçmişi temizle</button>
+      </header>
+      <div class="uyari" id="baglantiUyari" hidden>
+        WhatsApp bağlı değil, bot şu anda çalışmıyor.
+        <button class="link" data-git="baglanti">Bağlantıyı kur</button>
+      </div>
+      <div id="cagriListe" class="cagri-liste"></div>
+      <div id="cagriBos" class="bos">
+        <div class="bos-baslik">Henüz çağrı yok</div>
+        <div>Karekodu okutan müşteri konumunu gönderdiğinde burada listelenecek.</div>
+      </div>
+    </section>
+
+    <!-- BAĞLANTI -->
+    <section id="sekme-baglanti" class="sekme">
+      <header class="bas">
+        <div>
+          <h1>WhatsApp bağlantısı</h1>
+          <p>Durağın WhatsApp numarasını bu bilgisayara bir kez bağlayın. Bot bu numaradan cevap verir.</p>
+        </div>
+      </header>
+
+      <div id="bagliPanel" class="kart" hidden>
+        <div class="bagli-satir">
+          <div class="onay" aria-hidden="true">✓</div>
+          <div>
+            <div class="bagli-numara" id="bagliNumara"></div>
+            <div class="soluk" id="bagliAd"></div>
+          </div>
+        </div>
+        <p class="soluk">Bot çalışıyor. Bu pencereyi kapatsanız da program saat yanındaki simgede açık kalır.</p>
+        <div class="dugmeler">
+          <button class="btn birincil" data-git="karekod">Karekodu göster</button>
+          <button class="btn tehlike" id="cikisBtn">Bağlantıyı kes</button>
+        </div>
+      </div>
+
+      <div id="bagliDegilPanel">
+        <div class="hata" id="baglantiHata" hidden></div>
+        <div class="iki">
+          <div class="kart">
+            <h2>1. yol — Karekod ile bağla</h2>
+            <ol class="adimlar">
+              <li>Telefonda WhatsApp'ı açın.</li>
+              <li><b>Ayarlar ➜ Bağlı cihazlar ➜ Cihaz bağla</b>'ya dokunun.</li>
+              <li>Telefonu bu karekoda tutun.</li>
+            </ol>
+            <div class="qr-cerceve">
+              <img id="girisQr" alt="WhatsApp bağlama karekodu" hidden>
+              <div id="girisQrBekle" class="qr-bekle">Karekod hazırlanıyor…</div>
+            </div>
+            <button class="btn" id="yenidenBtn">Yeniden bağlan</button>
+          </div>
+
+          <div class="kart">
+            <h2>2. yol — Telefon numarası ile bağla</h2>
+            <ol class="adimlar">
+              <li>Durağın WhatsApp numarasını yazıp kodu alın.</li>
+              <li>Telefonda <b>Bağlı cihazlar ➜ Cihaz bağla ➜ Bunun yerine telefon numarasıyla bağla</b>'ya dokunun.</li>
+              <li>Ekrandaki 8 haneli kodu telefona girin.</li>
+            </ol>
+            <label for="telefon">WhatsApp numarası</label>
+            <input id="telefon" type="tel" placeholder="0532 123 45 67" autocomplete="off">
+            <button class="btn birincil" id="kodAl">Eşleştirme kodu al</button>
+            <div class="kod" id="kodKutu" hidden></div>
+            <div class="hata" id="kodHata" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KAREKOD -->
+    <section id="sekme-karekod" class="sekme">
+      <header class="bas">
+        <div>
+          <h1>Müşteri karekodu</h1>
+          <p>Bu karekodu durağa, araçlara veya kartvizitlere basın. Okutan müşteri doğrudan WhatsApp sohbetinize gelir.</p>
+        </div>
+      </header>
+
+      <div class="uyari" id="karekodYok">
+        Karekod oluşturmak için önce WhatsApp numarasını bağlayın.
+        <button class="link" data-git="baglanti">Bağlantıyı kur</button>
+      </div>
+
+      <div class="iki" id="karekodPanel" hidden>
+        <div class="kart orta">
+          <img id="musteriQr" class="musteri-qr" alt="Müşteri karekodu">
+          <div class="soluk kucuk" id="musteriLink"></div>
+          <div class="dugmeler">
+            <button class="btn birincil" id="qrIndir">Karekodu indir (PNG)</button>
+            <button class="btn" id="linkAc">Deneme: linki aç</button>
+          </div>
+        </div>
+        <div class="kart orta">
+          <canvas id="afis" class="afis" width="1240" height="1754"></canvas>
+          <div class="soluk kucuk">Baskıya hazır A4 afiş</div>
+          <div class="dugmeler">
+            <button class="btn birincil" id="afisIndir">Afişi indir (PNG)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MESAJLAR -->
+    <section id="sekme-mesajlar" class="sekme">
+      <header class="bas">
+        <div>
+          <h1>Karşılama mesajları</h1>
+          <p>Botun müşteriye göndereceği mesajlar. <code>{durak}</code> yazdığınız yere durak adı gelir.</p>
+        </div>
+      </header>
+
+      <div class="kart form">
+        <label class="satir-anahtar">
+          <input type="checkbox" id="botAktif">
+          <span><b>Bot açık</b><small>Kapalıyken hiçbir mesaja otomatik cevap verilmez ve çağrı alınmaz.</small></span>
+        </label>
+
+        <label for="durakAdi">Durak adı</label>
+        <input id="durakAdi" type="text" maxlength="60">
+
+        <label for="hazirMesaj">Karekod okutulunca müşterinin yazı kutusuna gelen hazır mesaj</label>
+        <input id="hazirMesaj" type="text" maxlength="120">
+        <small class="ipucu">Bunu değiştirirseniz karekod da değişir; basılı karekodları yenilemeniz gerekir.</small>
+
+        <label for="karsilamaMesaji">Karşılama mesajı — müşteri yazdığında gönderilir</label>
+        <textarea id="karsilamaMesaji" rows="6"></textarea>
+
+        <label for="konumAlindiMesaji">Konum alındı mesajı — müşteri konum gönderdiğinde</label>
+        <textarea id="konumAlindiMesaji" rows="4"></textarea>
+
+        <label for="karsilamaBeklemeSn">Aynı müşteriye karşılama mesajı en erken kaç saniyede bir tekrar gönderilsin?</label>
+        <input id="karsilamaBeklemeSn" type="number" min="0" max="3600" step="5" class="dar">
+
+        <div class="dugmeler">
+          <button class="btn birincil" id="mesajKaydet">Kaydet</button>
+          <button class="btn" id="mesajSifirla">Varsayılan mesajlara dön</button>
+          <span class="kaydedildi" id="mesajKaydedildi" hidden>Kaydedildi ✓</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- AYARLAR -->
+    <section id="sekme-ayarlar" class="sekme">
+      <header class="bas">
+        <div>
+          <h1>Alarm ve ayarlar</h1>
+          <p>Yeni çağrı geldiğinde bilgisayarın sizi nasıl uyaracağını seçin.</p>
+        </div>
+      </header>
+
+      <div class="kart form">
+        <label class="satir-anahtar">
+          <input type="checkbox" id="bildirimAktif">
+          <span><b>Windows bildirimi göster</b><small>Ekranın sağ altında çağrı bildirimi çıkar.</small></span>
+        </label>
+        <label class="satir-anahtar">
+          <input type="checkbox" id="alarmAktif">
+          <span><b>Sesli alarm çal</b><small>Çağrı geldiğinde alarm sesi çalar.</small></span>
+        </label>
+        <label class="satir-anahtar">
+          <input type="checkbox" id="alarmSurekli">
+          <span><b>Susturulana kadar çalsın</b><small>Kapalıysa alarm bir kez çalar. Açıkken en fazla 3 dakika çalar.</small></span>
+        </label>
+
+        <label for="alarmSes">Alarm ses seviyesi: <span id="alarmSesDeger"></span></label>
+        <input id="alarmSes" type="range" min="10" max="100" step="5">
+
+        <label class="satir-anahtar">
+          <input type="checkbox" id="windowsIleBaslat">
+          <span><b>Windows açılınca otomatik başlat</b><small>Bilgisayar açıldığında bot kendiliğinden çalışır.</small></span>
+        </label>
+
+        <div class="dugmeler">
+          <button class="btn" id="testBtn">Deneme çağrısı gönder</button>
+        </div>
+        <small class="ipucu">Deneme çağrısı listeye kaydedilmez; bildirimi ve alarmı sınamak içindir.</small>
+      </div>
+      <div class="soluk kucuk" id="surum"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
